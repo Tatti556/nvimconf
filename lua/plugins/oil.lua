@@ -112,6 +112,14 @@ return {
           },
         },
       })
+
+      -- lazygit など外部での Git 操作後にも oil の表示を更新する
+      vim.api.nvim_create_autocmd({ "BufEnter", "FocusGained" }, {
+        pattern = "oil:*",
+        callback = function(args)
+          require("oil-git-status").refresh_buffer(args.buf)
+        end,
+      })
     end,
   },
 }
